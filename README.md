@@ -1,4 +1,4 @@
-📦📊 DataProject: Lógica de Consultas SQL (Sakila)
+📦📊 DataProject: Lógica de Consultas SQL (Shakila)
 
 📝 Descripción del Proyecto
 Este proyecto consiste en la resolución de una serie de ejercicios de consultas SQL en PostgreSQL utilizando la base de datos Sakila.
@@ -19,7 +19,7 @@ El objetivo principal es desarrollar y consolidar habilidades en SQL, abarcando 
 └── README.md
 
 🗄️ Base de Datos
-Nombre: Sakila
+Nombre: Shakila
 Tipo: Base de datos relacional
 Motor: PostgreSQL
 
