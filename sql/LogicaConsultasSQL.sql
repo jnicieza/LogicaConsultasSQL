@@ -180,7 +180,7 @@ order by a.first_name
 select COUNT(r.rental_id ) as "Número de alquileres", r.rental_date::date as "Día de alquiler"
 from rental r 
 group by "Día de alquiler" 
-order by "Número de alquileres" 
+order by "Número de alquileres" DESC
 ;
 
 --24.Encuentra las películas con una duración superior al promedio.
@@ -224,13 +224,10 @@ from payment  p)
 
 --28. Muestra el id de los actores que hayan participado en más de 40 películas
 
-select *
-from film_actor fa --relacionamos las tablas
-	inner join film
-	on fa.film_id = film.film_id
-where(
-select COUNT(fa.actor_id)>50
-from film_actor fa) 
+select actor_id, count(film_id) as total_peliculas
+from film_actor
+group by actor_id
+having count(film_id) > 40
 ;
 
 --29. Obtener todas las películas y, si están disponibles en el inventario, mostrar la cantidad disponible.
