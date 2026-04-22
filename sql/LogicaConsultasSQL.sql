@@ -6,15 +6,16 @@
 
 --2-Muestra los nombres de todas las películas con una clasificación por edades de ‘Rʼ.
 
-select "title" as "Película", "rating" as "Clasificación"
-from "film"
+select title
+from film
+where rating = 'R'
 ;
 
 --3.Encuentra los nombres de los actores que tengan un “actor_idˮ entre 30 y 40.
 
-select "actor_id" as "Id", CONCAT("first_name",' ',"last_name") as "Actor"
-from "actor"
-where "actor_id" >30 and "actor_id" <40
+select first_name, last_name
+from actor
+where actor_id between 30 and 40
 ;
 
 --4.Obtén las películas cuyo idioma coincide con el idioma original.
@@ -35,9 +36,9 @@ order by "length"
 
 --6.Enuentra el nombre y apellido de los actores que tengan ‘Allenʼ en su apellido.
 
-select CONCAT("first_name",' ',"last_name") as "Actor"
-from "actor"
-where "last_name" like 'ALLEN' --los datos están en mayúsculas
+select first_name, last_name
+from actor
+where last_name like '%allen%'
 ;
 
 --7.Encuentra la cantidad total de películas en cada clasificación de la tabla “filmˮ y muestra la clasificación junto con el recuento.
@@ -129,10 +130,8 @@ where fa.film_id IN
 
 --18.Selecciona todos los nombres de las películas únicos.
 
-select f.title as "Película"
-from film f 
-group by f.film_id
-order by f.title
+select distinct title
+from film
 ;
 
 --19.Encuentra el título de las películas que son comedias y tienen una duración mayor a 180 minutos en la tabla “filmˮ.
@@ -177,10 +176,10 @@ order by a.first_name
 
 --23.Números de alquiler por día, ordenados por cantidad de alquiler de forma descendente.
 
-select COUNT(r.rental_id ) as "Número de alquileres", r.rental_date::date as "Día de alquiler"
-from rental r 
-group by "Día de alquiler" 
-order by "Número de alquileres" DESC
+select date(rental_date) as dia, count(*) as total_alquileres
+from rental
+group by date(rental_date)
+order by total_alquileres desc
 ;
 
 --24.Encuentra las películas con una duración superior al promedio.
